@@ -294,7 +294,7 @@ permalink: /en/projects/
 
 <div class="project-modal-overlay" id="projectModalOverlay" onclick="closeProjectModal()">
   <div class="project-modal" onclick="event.stopPropagation()">
-    <button class="project-modal-close" onclick="closeProjectModal()" aria-label="Close">✕</button>
+    <button class="project-modal-close" data-umami-event="project-modal-close" onclick="closeProjectModal()" aria-label="Close">✕</button>
     <div id="projectModalBody"></div>
   </div>
 </div>
@@ -306,6 +306,7 @@ permalink: /en/projects/
     document.getElementById('projectModalBody').innerHTML = tpl.innerHTML;
     document.getElementById('projectModalOverlay').classList.add('open');
     document.body.style.overflow = 'hidden';
+    if (window.umami) umami.track('project-open', { project: id, lang: 'en' });
   }
 
   function closeProjectModal() {

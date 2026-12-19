@@ -26,19 +26,19 @@ permalink: /it/
 
   <!-- Call to action -->
   <div class="cta-buttons">
-    <a href="/it/projects/" class="btn">Progetti</a>
-    <a href="/it/about/" class="btn">About</a>
+    <a href="/it/projects/" class="btn" data-umami-event="home-projects" data-umami-event-lang="it">Progetti</a>
+    <a href="/it/about/" class="btn" data-umami-event="home-about" data-umami-event-lang="it">About</a>
   </div>
 
   <!-- Icone social -->
   <div class="social-icons">
-    <a href="https://github.com/raphsa" target="_blank" class="social-icon github">
+    <a href="https://github.com/raphsa" target="_blank" class="social-icon github" data-umami-event="social-github" data-umami-event-lang="it">
       <i class="fab fa-github"></i>
     </a>
-    <a href="https://www.linkedin.com/in/raffaelesali/" target="_blank" class="social-icon linkedin">
+    <a href="https://www.linkedin.com/in/raffaelesali/" target="_blank" class="social-icon linkedin" data-umami-event="social-linkedin" data-umami-event-lang="it">
       <i class="fab fa-linkedin"></i>
     </a>
-    <a href="mailto:saliraffaele@gmail.com" class="social-icon email">
+    <a href="mailto:saliraffaele@gmail.com" class="social-icon email" data-umami-event="social-email" data-umami-event-lang="it">
       <i class="fas fa-envelope"></i>
     </a>
   </div>
