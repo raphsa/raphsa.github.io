@@ -1,39 +1,61 @@
 - id: coop-perc
-  title: "Cooperative Perception in Autonomous Vehicles"
-  description: "Developing an agent using the SCOPE dataset, based on RGB cameras, semantic segmentation cameras, LiDAR sensors and Roadside Units to study the impact of cooperative perception among Connected and Automated Vehicles, testing multiple scenarios in CARLA simulator."
-  status: wip
-  credits_url: "https://arxiv.org/pdf/2310.03525"
-  dataset_url: "https://ekut-es.github.io/scope/"
-  report_url: ""
-  repo_url: ""
-  tags:
-    - Python
-    - Computer Vision
-    - CARLA
-    - YOLO
-    - Multi-Agent Systems
-    - V2X communication
-    - Autonomous Driving
-    - Multi Modal Data Fusion
-    - Multi Object Detection
-    - Trajectory prediction
-
-- id: SpikingNN
-  title: "The power of Spiking Neural Networks in Autonomous Vehicles"
-  description: ""
-  status: wip
-  credits_url: "https://www.sciencedirect.com/science/article/pii/S0952197624015732"
+  title: "Perception for autonomous driving: monocular depth estimation, semantic segmentation and 3D object dection"
+  description: |
+    Final project for the AI in industry course @UniBo, where we worked on different tasks in the autonomous driving field. 
+    We built a multi-head network for monocular depth estimation and semantic segmentation starting from rgb camera images and a 2-stages 3D object detection network starting from LiDAR point clouds.
+    Finally, we included the segmentation network of the first part to enrich the point clouds of the 3D object detector.
+  status: done
+  credits_url: ""
   dataset_url: ""
   report_url: ""
+  repo_url: "https://github.com/mpreda01/AI_in_industry/tree/main"
+  tags:
+    - Python
+    - Computer Vision
+    - Autonomous driving
+    - 3D Object detection
+    - Monocular depth estimation
+    - Semantic segmentation
+    - Multi-head network
+    - Multi Modal Data Fusion
+    - KITTI
+
+# - id: SpikingNN
+#   title: "The power of Spiking Neural Networks in Autonomous Vehicles"
+#  description: ""
+#   status: wip
+#   credits_url: "https://www.sciencedirect.com/science/article/pii/S0952197624015732"
+#   dataset_url: ""
+#   report_url: ""
+#   repo_url: ""
+#   tags:
+#     - Python
+#     - Computer Vision
+#     - CARLA
+#     - Spiking Neural Networks
+#     - Autonomous Driving
+#     - Multi Modal Data Fusion
+#     - Multi Object Detection
+
+- id: nonLamb_tracking
+  title: "Reliable Point Tracking in Presence of Non-Lambertian Surfaces"
+  description: "Developing at Photogrammetry and Remote Sensing Lab at ETH Zurich a state-of-the-art 2D/3D point tracker that remains reliable on non-Lambertian surfaces (such as reflective and transparent ones), targeting a publication at a computer vision conference, as part of my master's final thesis."
+  status: wip
+  dataset_url: ""
+  credits_url: ""
+  report_url: ""
   repo_url: ""
   tags:
     - Python
     - Computer Vision
-    - CARLA
-    - Spiking Neural Networks
-    - Autonomous Driving
-    - Multi Modal Data Fusion
-    - Multi Object Detection
+    - Video Diffusion Transformer (video DiT)
+    - Point tracking
+    - 3D vision
+    - Foundation models
+    - Diffusion models
+    - World models
+    - Depth estimation
+    - 2D/3D perception
 
 - id: NLP_LLM
   title: "From PDF to Knowledge Graph for fine-tuning an LLM"
