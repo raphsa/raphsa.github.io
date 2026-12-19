@@ -26,6 +26,4 @@ I fulfilled the teaching assistant role in the following courses:
 
 My interests range across the fields of Reinforcement Learning for autonomous systems, Deep Learning, and Computer Vision for medical, environmental and automotive purposes.
 
-Visit my [**personal university website**](https://www.unibo.it/sitoweb/raffaele.sali2/en) for more details.
-
 For inquiries or collaborations, feel free to [get in touch](mailto:saliraffaele@gmail.com).

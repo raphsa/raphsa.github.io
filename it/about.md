@@ -26,6 +26,4 @@ Ho ricoperto inoltre il ruolo di tutor presso i seguenti insegnamenti:
 
 I miei interessi spaziano nei campi del Reinforcement Learning per sistemi autonomi, Deep Learning e Computer Vision per scopi medici, ambientali e automotive.
 
-Visita il mio [**sito universitario personale**](https://www.unibo.it/sitoweb/raffaele.sali2/) per maggiori dettagli.
-
 Per richieste o collaborazioni, non esitare a [contattarmi](mailto:saliraffaele@gmail.com).
