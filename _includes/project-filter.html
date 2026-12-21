@@ -1,0 +1,264 @@
+{% comment %}
+  Tag filter for the Projects page. Shared by en/projects.md and it/projects.md.
+  Params: lang ("en" or "it")
+
+  - The chip bar lists every tag used by at least 2 projects, most used first.
+  - Clicking any tag on a card or in the project popup also filters by that tag.
+  - The chosen tag is kept in the URL (?tag=Python) so a filtered view can be shared.
+  - Cards get their full tag list from the data-tags attribute set in project-card.html.
+{% endcomment %}
+{% if include.lang == "it" %}
+  {% assign t_all = "Tutti" %}
+  {% assign t_label = "Filtra per tag:" %}
+  {% assign t_showing = "Mostrati" %}
+  {% assign t_of = "di" %}
+  {% assign t_projects = "progetti" %}
+  {% assign t_clear = "Rimuovi filtro" %}
+{% else %}
+  {% assign t_all = "All" %}
+  {% assign t_label = "Filter by tag:" %}
+  {% assign t_showing = "Showing" %}
+  {% assign t_of = "of" %}
+  {% assign t_projects = "projects" %}
+  {% assign t_clear = "Clear filter" %}
+{% endif %}
+
+<style>
+  .project-filter {
+    margin: 1rem 0 0.5rem;
+  }
+
+  .project-filter-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.75;
+    margin-bottom: 0.45rem;
+  }
+
+  .project-filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .filter-chip {
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    cursor: pointer;
+    background-color: transparent;
+    color: #1d4ed8;
+    border: 1px solid rgba(29, 78, 216, 0.35);
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+
+  .filter-chip:hover {
+    background-color: #dbeafe;
+  }
+
+  .filter-chip .chip-count {
+    opacity: 0.6;
+    margin-left: 0.25rem;
+  }
+
+  .filter-chip.is-active {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #fff;
+  }
+
+  body.dark-theme .filter-chip {
+    color: #93c5fd;
+    border-color: rgba(147, 197, 253, 0.35);
+  }
+
+  body.dark-theme .filter-chip:hover {
+    background-color: rgba(29, 78, 216, 0.2);
+  }
+
+  body.dark-theme .filter-chip.is-active {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+    color: #fff;
+  }
+
+  .project-filter-status {
+    font-size: 0.85rem;
+    opacity: 0.75;
+    margin-top: 0.6rem;
+    min-height: 1.2em;
+  }
+
+  .project-filter-status button {
+    font: inherit;
+    background: none;
+    border: none;
+    padding: 0;
+    margin-left: 0.4rem;
+    cursor: pointer;
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  /* Tags on cards and in the popup become clickable filter shortcuts */
+  .project-tag[data-tag] {
+    cursor: pointer;
+  }
+
+  .project-tag[data-tag]:hover {
+    filter: brightness(0.93);
+  }
+
+  .project-tag.is-match {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 1px;
+  }
+
+  body.dark-theme .project-tag.is-match {
+    outline-color: #93c5fd;
+  }
+
+  .project-card.is-hidden,
+  .projects-section.is-hidden,
+  .divider.is-hidden {
+    display: none;
+  }
+</style>
+
+<div class="project-filter" id="projectFilter">
+  <div class="project-filter-label">{{ t_label }}</div>
+  <div class="project-filter-chips" id="projectFilterChips"></div>
+  <div class="project-filter-status" id="projectFilterStatus" aria-live="polite"></div>
+</div>
+
+<script>
+  (function () {
+    var LANG = "{{ include.lang }}";
+    var TEXT = {
+      all: "{{ t_all }}",
+      showing: "{{ t_showing }}",
+      of: "{{ t_of }}",
+      projects: "{{ t_projects }}",
+      clear: "{{ t_clear }}"
+    };
+    var MIN_COUNT = 2; // a tag needs at least this many projects to get its own chip
+
+    var activeTag = null;
+    var cards = [];
+    var counts = {};
+
+    function tagsOf(card) {
+      var raw = card.getAttribute("data-tags") || "";
+      return raw ? raw.split("|") : [];
+    }
+
+    function chip(label, tag, count) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "filter-chip" + (tag === activeTag ? " is-active" : "");
+      b.textContent = label;
+      if (count != null) {
+        var c = document.createElement("span");
+        c.className = "chip-count";
+        c.textContent = count;
+        b.appendChild(c);
+      }
+      b.setAttribute("aria-pressed", tag === activeTag ? "true" : "false");
+      b.addEventListener("click", function () {
+        // Clicking the active chip again clears the filter
+        setFilter(tag === activeTag ? null : tag);
+      });
+      return b;
+    }
+
+    function renderChips() {
+      var box = document.getElementById("projectFilterChips");
+      box.innerHTML = "";
+      box.appendChild(chip(TEXT.all, null, cards.length));
+
+      var tags = Object.keys(counts)
+        .filter(function (t) { return counts[t] >= MIN_COUNT; })
+        .sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); });
+
+      // A tag picked from a card may be rarer than MIN_COUNT: still show it as the active chip
+      if (activeTag && tags.indexOf(activeTag) === -1) tags.push(activeTag);
+
+      tags.forEach(function (t) { box.appendChild(chip(t, t, counts[t] || 0)); });
+    }
+
+    function apply() {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = !activeTag || tagsOf(card).indexOf(activeTag) !== -1;
+        card.classList.toggle("is-hidden", !match);
+        if (match) shown++;
+        card.querySelectorAll(".project-tag[data-tag]").forEach(function (el) {
+          el.classList.toggle("is-match", !!activeTag && el.getAttribute("data-tag") === activeTag);
+        });
+      });
+
+      // Hide a whole section (and the divider) when none of its cards match
+      var sections = document.querySelectorAll(".projects-section");
+      var visibleSections = 0;
+      sections.forEach(function (s) {
+        var any = s.querySelector(".project-card:not(.is-hidden)");
+        s.classList.toggle("is-hidden", !any);
+        if (any) visibleSections++;
+      });
+      document.querySelectorAll(".divider").forEach(function (d) {
+        d.classList.toggle("is-hidden", visibleSections < 2);
+      });
+
+      var status = document.getElementById("projectFilterStatus");
+      status.innerHTML = "";
+      if (activeTag) {
+        status.appendChild(document.createTextNode(
+          TEXT.showing + " " + shown + " " + TEXT.of + " " + cards.length + " " + TEXT.projects
+        ));
+        var clear = document.createElement("button");
+        clear.type = "button";
+        clear.textContent = TEXT.clear;
+        clear.addEventListener("click", function () { setFilter(null); });
+        status.appendChild(clear);
+      }
+
+      renderChips();
+    }
+
+    function setFilter(tag, fromUrl) {
+      activeTag = tag;
+      apply();
+
+      if (!fromUrl) {
+        var url = new URL(window.location.href);
+        if (tag) url.searchParams.set("tag", tag); else url.searchParams.delete("tag");
+        history.replaceState(null, "", url);
+        if (window.umami && tag) umami.track("project-filter", { tag: tag, lang: LANG });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      cards = Array.prototype.slice.call(document.querySelectorAll(".project-card[data-tags]"));
+      cards.forEach(function (card) {
+        tagsOf(card).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
+      });
+
+      // Clicking a tag on a card or in the popup filters by it.
+      // Capture phase, so it runs before the card's own "open popup" click.
+      document.addEventListener("click", function (e) {
+        var el = e.target.closest ? e.target.closest(".project-tag[data-tag]") : null;
+        if (!el) return;
+        e.stopPropagation();
+        e.preventDefault();
+        if (typeof closeProjectModal === "function") closeProjectModal();
+        setFilter(el.getAttribute("data-tag"));
+        document.getElementById("projectFilter").scrollIntoView({ behavior: "smooth", block: "start" });
+      }, true);
+
+      var fromUrl = new URL(window.location.href).searchParams.get("tag");
+      setFilter(fromUrl && counts[fromUrl] ? fromUrl : null, true);
+    });
+  })();
+</script>

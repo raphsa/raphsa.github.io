@@ -5,7 +5,7 @@
 {% endcomment %}
 {% assign project = include.project %}
 {% assign type = include.type %}
-<div class="project-card" onclick="openProjectModal('{{ project.id }}')">
+<div class="project-card" data-tags="{{ project.tags | join: '|' | escape }}" onclick="openProjectModal('{{ project.id }}')">
   <div class="project-card-preview">
     <h3 class="project-card-title">{{ project.title }}</h3>
     <p class="project-description-preview" style="white-space: pre-line;">{{ project.description }}</p>
@@ -14,7 +14,7 @@
   {% assign visible_tags = project.tags | slice: 0, 5 %}
   {% assign hidden_count = project.tags.size | minus: 5 %}
   <div class="project-tags">
-    {% for tag in visible_tags %}<span class="project-tag">{{ tag }}</span>{% endfor %}
+    {% for tag in visible_tags %}<span class="project-tag" data-tag="{{ tag | escape }}">{{ tag }}</span>{% endfor %}
     {% if hidden_count > 0 %}<span class="project-tag project-tag-more">+{{ hidden_count }} more</span>{% endif %}
   </div>
   {% endif %}
@@ -30,7 +30,7 @@
   <p class="project-description" style="white-space: pre-line;">{{ project.description }}</p>
   {% if project.tags %}
   <div class="project-tags">
-    {% for tag in project.tags %}<span class="project-tag">{{ tag }}</span>{% endfor %}
+    {% for tag in project.tags %}<span class="project-tag" data-tag="{{ tag | escape }}">{{ tag }}</span>{% endfor %}
   </div>
   {% endif %}
   <div class="project-footer">

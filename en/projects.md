@@ -266,6 +266,10 @@ permalink: /en/projects/
 
 # Projects
 
+{% comment %} Tag filter disabled for now. To enable it, remove the comment tags around this line.
+{% include project-filter.html lang="en" %}
+{% endcomment %}
+
 {% assign wip_projects = site.data.projects | where: "status", "wip" %}
 {% assign done_projects = site.data.projects | where: "status", "done" %}
 
