@@ -24,9 +24,12 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v4
 
-      - name: Set up Ruby (version from .ruby-version) and install gems
+      - name: Set up Ruby and install gems
         uses: ruby/setup-ruby@v1
         with:
+          # Latest 3.2.x patch release. Runners only provide the newest patch of each series,
+          # so an exact version (like the 3.2.2 in .ruby-version, used locally by rbenv) can disappear.
+          ruby-version: "3.2"
           bundler-cache: true # runs bundle install and caches the gems between runs
 
       - name: Configure GitHub Pages
