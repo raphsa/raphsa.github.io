@@ -1,0 +1,12 @@
+{% comment %}
+  Tells search engines that /en/... and /it/... pages are translations of each other.
+  Every page under /en/ has an Italian twin at the same path under /it/, and vice versa.
+{% endcomment %}
+{% assign lang_prefix = page.url | slice: 0, 4 %}
+{% if lang_prefix == "/en/" or lang_prefix == "/it/" %}
+  {% assign path_rest = page.url | remove_first: lang_prefix %}
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="en" href="{{ '/en/' | append: path_rest | absolute_url }}">
+    <link rel="alternate" hreflang="it" href="{{ '/it/' | append: path_rest | absolute_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ '/en/' | append: path_rest | absolute_url }}">
+{% endif %}

@@ -1,24 +1,94 @@
 ---
+layout: default
+title: "404"
+lang: en
 permalink: /404.html
-layout: page
+description: Page not found.
 ---
 
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
+<style>
+  .notfound {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
+    padding: 40px 20px;
   }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
+  .notfound-code {
+    font-size: 6rem;
+    font-weight: 800;
     line-height: 1;
-    letter-spacing: -1px;
+    margin: 0 0 10px;
+    background: linear-gradient(135deg, #9c5ffd, #2a9d8f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
+  .notfound h2 { margin: 0 0 10px; }
+  .notfound p { max-width: 460px; margin: 0 auto 25px; opacity: 0.8; }
+  .notfound [data-lang] { display: none; }
+  .notfound.show-en [data-lang="en"],
+  .notfound.show-it [data-lang="it"] { display: block; }
 </style>
 
-<div class="container">
-  <h1>Error 404</h1>
+<div class="notfound show-en" id="notfound">
+  <p class="notfound-code">404</p>
 
-  <p><strong>Page not found.</strong></p>
+  <div data-lang="en">
+    <h2>Page not found</h2>
+    <p>The page you are looking for doesn't exist or has been moved.</p>
+    <div class="cta-buttons">
+      <a href="/en/" class="btn" data-umami-event="404-home" data-umami-event-lang="en">Home</a>
+      <a href="/en/projects/" class="btn" data-umami-event="404-projects" data-umami-event-lang="en">Projects</a>
+      <a href="/en/courses/" class="btn" data-umami-event="404-courses" data-umami-event-lang="en">Courses</a>
+    </div>
+  </div>
+
+  <div data-lang="it">
+    <h2>Pagina non trovata</h2>
+    <p>La pagina che cerchi non esiste o è stata spostata.</p>
+    <div class="cta-buttons">
+      <a href="/it/" class="btn" data-umami-event="404-home" data-umami-event-lang="it">Home</a>
+      <a href="/it/projects/" class="btn" data-umami-event="404-projects" data-umami-event-lang="it">Progetti</a>
+      <a href="/it/courses/" class="btn" data-umami-event="404-courses" data-umami-event-lang="it">Corsi</a>
+    </div>
+  </div>
 </div>
+
+<script>
+  // Show Italian if the broken URL was under /it/, or (for other URLs) if the browser is Italian.
+  (function () {
+    var box = document.getElementById("notfound");
+    var path = window.location.pathname;
+    var browserIt = (navigator.language || "").toLowerCase().indexOf("it") === 0;
+    var lang = (path.indexOf("/it/") === 0 || (path.indexOf("/en/") !== 0 && browserIt)) ? "it" : "en";
+
+    function apply() {
+      box.className = "notfound show-" + lang;
+      document.documentElement.lang = lang;
+      document.title = lang === "it" ? "404 · Pagina non trovata" : "404 · Page not found";
+      var icon = document.getElementById("language-icon");
+      if (icon) {
+        icon.src = lang === "it" ? "{{ '/images/Flag_UK.svg' | relative_url }}" : "{{ '/images/Flag_IT.svg' | relative_url }}";
+        icon.alt = lang === "it" ? "Switch to English" : "Passa all'italiano";
+      }
+    }
+    apply();
+
+    // On this page the flag button switches the text in place (the layout's default
+    // behaviour would just reload the same missing URL). Registered before the layout's
+    // own listener, so it can stop that one from running.
+    var toggle = document.getElementById("language-toggle");
+    if (toggle) {
+      toggle.addEventListener("click", function (e) {
+        e.stopImmediatePropagation();
+        lang = lang === "it" ? "en" : "it";
+        apply();
+      });
+    }
+    // The layout sets the flag icon from the URL once the page loads; set it back afterwards.
+    window.addEventListener("load", apply);
+  })();
+</script>
